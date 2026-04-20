@@ -1,0 +1,29 @@
+_schema-version: "3.1"
+ID: grounding-qa-backend
+version: 1.0.0
+description: Grounded Q&A — Python backend only
+
+parameters:
+  enable-parallel-deployments: true
+
+modules:
+  # ── Python API backend ──────────────────────────────────────────────
+  - name: grounding-qa-api
+    type: python
+    path: backend
+    parameters:
+      buildpack: python_buildpack
+      memory: 512M
+      disk-quota: 512M
+      command: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    properties:
+      # AI Core / Grounding credentials — set real values via
+      #   cf set-env grounding-qa-api <KEY> <VALUE>
+      # or bind an AI Core service instance.
+      AICORE_AUTH_URL: "SET_VIA_CF_ENV"
+      AICORE_CLIENT_ID: "SET_VIA_CF_ENV"
+      AICORE_CLIENT_SECRET: "SET_VIA_CF_ENV"
+      AICORE_BASE_URL: "SET_VIA_CF_ENV"
+      AICORE_RESOURCE_GROUP: "SET_VIA_CF_ENV"
+      ORCH_DEPLOYMENT_URL: "SET_VIA_CF_ENV"
+      DATA_REPOSITORY_ID: "SET_VIA_CF_ENV"

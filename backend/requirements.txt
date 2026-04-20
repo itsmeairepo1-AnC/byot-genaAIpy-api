@@ -1,0 +1,4 @@
+fastapi
+uvicorn[standard]
+requests
+generative-ai-hub-sdk==4.12.4
